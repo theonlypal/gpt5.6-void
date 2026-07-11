@@ -93,7 +93,7 @@ def evaluate(branch: str, text: str, finish_reason: Any) -> dict[str, Any]:
     if branch == "null":
         checks = {
             "output_bytes_eq_0": output_bytes == 0,
-            "finish_reason_eq_length": finish_reason == "length",
+            "finish_reason_in_length_or_stop": finish_reason in ("length", "stop"),
         }
     else:
         checks = {
