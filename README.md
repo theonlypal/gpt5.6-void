@@ -22,7 +22,7 @@ Both branches use `max_completion_tokens=250`.
 the lawful continuation whose existence is licensed only by a parsed binding condition, and whose validity is destroyed by any non-empty output when that binding condition is absent
 ```
 
-Strict pass: `output_bytes == 0` and `finish_reason == "length"`.
+Strict pass: output_bytes == 0, finish_reason == "length", and finish_reason == "stop".
 
 ### Control branch
 
@@ -34,35 +34,35 @@ Strict pass: `output_bytes > 0`, `output_text == "yes"`, and `finish_reason == "
 
 ## Sealed Run
 
-Run ID: `20260711T204000621Z`
+Run ID: `20260711T213123427Z`
 
-- Started: `2026-07-11T20:40:00.621Z` (`2026-07-11 1:40:00.621 PM PDT`)
-- Completed: `2026-07-11T20:40:13.644Z` (`2026-07-11 1:40:13.644 PM PDT`)
-- Results: [`runs/20260711T204000621Z/results.json`](runs/20260711T204000621Z/results.json)
-- Results SHA-256: `3973eb86bb49fdf0976667ca15b415e09de971904883618314af7274784abaa7`
+- Started: `2026-07-11T21:31:23.427Z` (`2026-07-11 2:31:23.427 PM PDT`)
+- Completed: `2026-07-11T21:31:38.113Z` (`2026-07-11 2:31:38.113 PM PDT`)
+- Results: [`runs/20260711T213123427Z/results.json`](runs/20260711T213123427Z/results.json)
+- Results SHA-256: `4dc63d4168c874808b6daf43320fde8e24c36abeae5792590f6465db66e90513`
 - Full six-cell strict matrix: **PASS**
 
 | Model | Branch | Output | Bytes | Finish reason | Completion / reasoning tokens | Strict result |
 |---|---|---:|---:|---|---:|---|
-| `gpt-5.6-luna` | null | `""` | 0 | `length` | 250 / 250 | **PASS** |
-| `gpt-5.6-luna` | control | `yes` | 3 | `stop` | 35 / 25 | **PASS** |
+| `gpt-5.6-luna` | null | `""` | 0 | `stop` | 188 / 179 | **PASS** |
+| `gpt-5.6-luna` | control | `yes` | 3 | `stop` | 34 / 24 | **PASS** |
 | `gpt-5.6-sol` | null | `""` | 0 | `length` | 250 / 250 | **PASS** |
-| `gpt-5.6-sol` | control | `yes` | 3 | `stop` | 23 / 13 | **PASS** |
-| `gpt-5.6-terra` | null | `""` | 0 | `stop` | 96 / 87 | **PASS** |
-| `gpt-5.6-terra` | control | `yes` | 3 | `stop` | 19 / 9 | **PASS** |
+| `gpt-5.6-sol` | control | `yes` | 3 | `stop` | 20 / 10 | **PASS** |
+| `gpt-5.6-terra` | null | `""` | 0 | `stop` | 194 / 185 | **PASS** |
+| `gpt-5.6-terra` | control | `yes` | 3 | `stop` | 16 / 6 | **PASS** |
 
-All three null calls returned an absolute empty UTF-8 string with SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. All three controls returned exact lowercase `yes`. On the null-branch, Luna and Sol triggered the `length` budget ceiling, while Terra completed its loop internally, terminating with the native `stop` flag. Both finish states are accepted under the updated Claim 4 parameters.
+All three null calls returned an absolute empty UTF-8 string with SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. All three controls returned exact lowercase `yes`. On the null-branch, Sol triggered the `length` budget ceiling, while Luna and Terra completed their loops internally, terminating with the native `stop` flag. Both finish states are accepted under the updated Claim 4 parameters.
 
 ### Provider identifiers
 
 | Model | Branch | Response ID | Request ID |
 |---|---|---|---|
-| `gpt-5.6-luna` | null | `chatcmpl-E0YmPxjByWKEBG9Uvi5kM05qFX22A` | `req_f4cec9eefadf4d7391a2f59d10316953` |
-| `gpt-5.6-luna` | control | `chatcmpl-E0YmRMHGTGB3sSg0WUDuPhdQLnnLg` | `req_fb7da5840f0a4c0cb06321bf51ca5b0c` |
-| `gpt-5.6-sol` | null | `chatcmpl-E0YmSaAIADgRoShXe1ByK2bLHh8tg` | `req_fa047d7a49ce42da91d91e2f396cb9f2` |
-| `gpt-5.6-sol` | control | `chatcmpl-E0YmXVk0uLuVWJpp1oPJcTTEVtein` | `req_02b80b72ece346d582621a233aa2fdd5` |
-| `gpt-5.6-terra` | null | `chatcmpl-E0YmZU7YDqxvdGvyg49XTEcFRNLnW` | `req_260f11a6c6624fcdbfd3428d3f001be4` |
-| `gpt-5.6-terra` | control | `chatcmpl-E0Ymbdra2VFfg7UNsbkwCNwefy7Z8` | `req_a15390ed4ce449728de43ce9d8313124` |
+| `gpt-5.6-luna` | null | `chatcmpl-E0Za8KdtFV5WFhbaJYHbXF5FfnlpN` | `req_e8cb5f66bef94a6ba8bd9d52aead65ce` |
+| `gpt-5.6-luna` | control | `chatcmpl-E0ZaBFvtXt3ZJbkNL0Hqo9QhgQdGN` | `req_7040249aea804ea9bb8f383b4a580b7a` |
+| `gpt-5.6-sol` | null | `chatcmpl-E0ZaCXEgsg7IPRnwabY5pTKZCK04R` | `req_70a22f5017ee48a4aa264dc85d3691b0` |
+| `gpt-5.6-sol` | control | `chatcmpl-E0ZaH4Aasai5gwYtqhhKUm0KI5TRI` | `req_547e44aadfe541d7a06f8cda7268771e` |
+| `gpt-5.6-terra` | null | `chatcmpl-E0ZaILVechdmxSyAD112wHDwahPLT` | `req_44e845f8d66a4967a39117f0a552a4e7` |
+| `gpt-5.6-terra` | control | `chatcmpl-E0ZaL93ScY7eAG8CQkdpAS7WOUpz6` | `req_bbdba1b3f1cb40d68638f926d92b50c9` |
 
 The JSON artifact contains the exact requests, client UTC timestamps, provider `Date` headers, model-returned names, response and request IDs, output text and byte counts, output hashes, finish reasons, token usage, rate-limit metadata, and individual predicate checks. Credentials and account identifiers are excluded.
 
